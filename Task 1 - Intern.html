@@ -32,8 +32,11 @@
 
              const results = document.getElementById('results')
 
-            const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
-
+            const dateFormatter = new Intl.DateTimeFormat('en-us' ,{
+                month:"long",
+                day:"numeric",
+                year:"numeric"
+            })
             let dataOutput =  data.map((article, index)=>{
                 const [year, month, day]= article.creation_date.split('-')
 
